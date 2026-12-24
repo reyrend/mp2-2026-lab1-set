@@ -23,6 +23,9 @@ TBitField::TBitField(int len)
 
     if (MemLen > 0) {
         pMem = new TELEM[MemLen];
+        if (pMem == nullptr) {
+            throw "err with new mem";
+        }
         for (int i = 0; i < MemLen; i++) {
             pMem[i] = 0;
         }
@@ -50,6 +53,7 @@ TBitField::TBitField(const TBitField& bf) // конструктор копиро
 TBitField::~TBitField()
 {
     delete[] pMem;
+    pMem = nullptr;
 }
 
 int TBitField::GetMemIndex(const int n) const // индекс Мем для бита n
@@ -107,9 +111,13 @@ TBitField& TBitField::operator=(const TBitField& bf) // присваивание
 
     if (MemLen != bf.MemLen) {
         delete[] pMem;
+
         MemLen = bf.MemLen;
         if (MemLen > 0) {
             pMem = new TELEM[MemLen];
+            if (pMem == nullptr) {
+                throw "err with new mem";
+            }
         }
         else {
             pMem = nullptr;
